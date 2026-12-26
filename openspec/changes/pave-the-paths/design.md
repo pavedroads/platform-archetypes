@@ -4,6 +4,8 @@
 
 What a team gets: the types behind the words of `app.yaml`, the first code, and the three paths. Pave turns the words into a cell file, and the clusters run it (`platform-clusters/delivery`). The engine is OpenRiti v1.4.0-m.4. On 25 December our `api` ran on a real cluster, two versions side by side.
 
+![An engineer asks Pave for an api. Pave copies the first files once into the new repository of the app, and they belong to the team from then on. For each new version Pave picks the right version of the type, which stays with Platform, and OpenRiti runs the app.](../../../docs/drawings/one-word.png)
+
 ## Goals / Non-Goals
 
 **Goals:** accept every default, and the app is safe. No team needs to know the name of a product. We see a broken promise before a team meets it.

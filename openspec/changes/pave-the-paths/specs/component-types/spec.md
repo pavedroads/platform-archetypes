@@ -71,3 +71,17 @@ The type of a component SHALL never change. The type itself moves on in versions
 - **WHEN** Platform publishes `api 3.2.0`, in which `small` has more memory
 - **THEN** refunds stays on `api 3.1.0`
 - **AND** once its pipeline moves, the next release shows Sofia both versions
+
+### Requirement: The README opens with the way of a type
+
+The README SHALL open with a drawing of what happens with the word at `type:`: what is copied once into the repository of the app, what is looked up again for each new version, and which program reads it. It SHALL name every folder that others read, and `versions.yaml`.
+
+#### Scenario: A new folder
+
+- **WHEN** Tom adds a folder at the top of this repository, and leaves the drawing as it was
+- **THEN** the check of that pull request fails, and names the folder
+
+#### Scenario: Who gets my change?
+
+- **WHEN** Mateo wants to change `start/`, and looks at the drawing first
+- **THEN** they see that new apps get the change, and that apps which exist do not

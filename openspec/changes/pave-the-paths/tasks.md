@@ -26,6 +26,7 @@ A task gets its tick when its whole test has passed. Each open one says what is 
   - Open: every cell file names the version of its type. There is one `api` that apps use so far, so nobody has moved from one to the next.
 - [ ] 2.5 Make the handbook's page about the types from these files. Change a default, and see that the page changes.
   - Open: the handbook makes its page from these files. No test changes a default and looks at the page.
+- [x] 2.6 Draw the way of a type, and show it at the top of the README. The check of `platform-workflows` compares it with the folders here. Seen on 26 December, by hand: it found nothing wrong, and with one more folder it named that folder.
 
 ## 3. Resource types
 
