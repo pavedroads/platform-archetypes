@@ -6,10 +6,16 @@ The archetypes of Paved Roads: what new apps are made from. The three golden pat
 
 **A golden path** is the ready-made, safe way to do a task: start an app, ship a change, connect a partner. Each one says what it promises, how to undo it, and how it fails.
 
+![An engineer asks Pave for an api. Pave copies the first files once into the new repository of the app, and they belong to the team from then on. For each new version Pave picks the right version of the type, which stays with Platform, and OpenRiti runs the app.](docs/drawings/one-word.png)
+
+*Its source is [one-word.drawio](docs/drawings/one-word.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
+
+A **cell file** says what one app gets in one environment. The cell files lie in [platform-deployments](https://github.com/pavedroads/platform-deployments).
+
 | Folder | What is in it | Who reads it |
 |---|---|---|
 | `paths/` | the three paths: what each one asks, promises, and how it is undone. `walk.ts` walks one and holds it against its promise | every team |
-| `start/` | the first files of an app, in Node 26 and in Java 25: a repository with a component that runs, a test for each scenario, and `src/platform/`, the short code that speaks with the platform | whoever runs `pave app create` |
+| `start/` | the first files of an app, in Node 26 and in Java 25: a repository with a component that runs, a test for each scenario, and `src/platform/`, the short code that speaks with the platform | Pave, once, when somebody runs `pave app create`. `pave app add` has a copy of its own |
 | `types/` | what stands behind the words `api`, `web`, `worker`, `job`, `custom`, `database`, `topic` and `files` of an `app.yaml`, one file for each version | the cell maker of Pave |
 | `versions.yaml` | which version of each type an app gets. It follows the shared build that its `ci.yml` names | Pave |
 | `practice/` | three small apps that we practise on: `practice-app` misbehaves when a setting says so, `practice-caller` calls it all day, `practice-partner` plays another company | whoever tries the clusters |
