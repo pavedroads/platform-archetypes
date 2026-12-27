@@ -67,7 +67,7 @@
     <mxCell id="here-icon" value="" style="shape=image;html=1;aspect=fixed;imageAspect=1;strokeColor=none;fillColor=none;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNBODc2MDYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTggMTlhNSA1IDAgMCAxLTUtNXY4IiAvPiA8cGF0aCBkPSJNOSAyMEg0YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDMuOWEyIDIgMCAwIDEgMS42OS45bC44MSAxLjJhMiAyIDAgMCAwIDEuNjcuOUgyMGEyIDIgMCAwIDEgMiAydjUiIC8+IDxjaXJjbGUgY3g9IjEzIiBjeT0iMTIiIHI9IjIiIC8+IDxjaXJjbGUgY3g9IjIwIiBjeT0iMTkiIHI9IjIiIC8+PC9zdmc+;" vertex="1" parent="here">
      <mxGeometry x="15" y="10" width="22" height="22" as="geometry" />
     </mxCell>
-    <UserObject label="&lt;b style=&quot;font-size:21px;color:#6B4A00;font-family:Courier New&quot;&gt;paths/&lt;/b&gt;&lt;br&gt;guides, step by step" link="https://github.com/pavedroads/platform-archetypes/tree/main/paths" id="paths">
+    <UserObject label="&lt;b style=&quot;font-size:21px;color:#6B4A00;font-family:Courier New&quot;&gt;paths/&lt;/b&gt;&lt;br&gt;the golden paths" link="https://github.com/pavedroads/platform-archetypes/tree/main/paths" id="paths">
      <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFF5DB;strokeColor=#D9B24A;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#6A5522;fontStyle=0;" vertex="1" parent="here">
       <mxGeometry x="16" y="44" width="150" height="98" as="geometry" />
      </mxCell>
