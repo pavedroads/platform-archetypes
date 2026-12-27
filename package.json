@@ -1,5 +1,5 @@
 {
-  "name": "@pavedroads/archetypes",
+  "name": "@pavedroads/platform-archetypes",
   "version": "0.0.0",
   "description": "What new apps of Paved Roads are made from: starter code and types. The three golden paths lie here too",
   "license": "MIT",
@@ -14,7 +14,7 @@
   "devDependencies": {
     "@nats-io/jetstream": "3.5.0",
     "@nats-io/transport-node": "3.5.0",
-    "@pavedroads/specs": "github:pavedroads/company-specs#eaaea974fee87a25f9cafee6c762ce853b3c1d3d",
+    "@pavedroads/company-specs": "github:pavedroads/company-specs#df7db1a276fde7f604a3d6f959f6dcb70b3899c4",
     "@types/node": "26.6.12",
     "@types/pg": "8.23.1",
     "pg": "8.23.1",

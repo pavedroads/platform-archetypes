@@ -22,7 +22,7 @@ What a team gets: the types behind the words of `app.yaml`, the first code, and 
 
 **Behind the three resources** stand PostgreSQL through CloudNativePG, NATS JetStream, and SeaweedFS, which speaks S3. Each topic has a small server of its own. NATS keeps no list of messages it has given up on, so `topic` keeps one for the morning list (`platform-cli/portal-pages`). Copies go to the file store beside the clusters (`platform-clusters/three-clusters`). No app sees these names, so we can change them. Looked at: Kafka, too big for us.
 
-**Starter code is a real app, not a form with gaps.** It builds and runs as it stands here, and Pave only puts in the answers. They all stand in `app.yaml`, and our version in `ci.yml`. So `pave-approval` can make the first files again and compare. Looked at: Backstage's templates, which work in the portal only, and GitHub's template repositories, which can't fill in a name.
+**Starter code is a real app, not a form with gaps.** It builds and runs as it stands here, and Pave only puts in the answers. They all stand in `app.yaml`, and our version in `ci.yml`. So the approval service can make the first files again and compare. Looked at: Backstage's templates, which work in the portal only, and GitHub's template repositories, which can't fill in a name.
 
 **A caller shows a pass.** The wall lets only the named apps in, but it can't tell the called app which of them asks. So each type mounts a service account token with the called app's name as its audience, and the starter code checks it with the public keys of the cluster and compares the action with `openTo`. Looked at: a certificate for each app, which needs a second program beside every app.
 
@@ -31,7 +31,7 @@ What a team gets: the types behind the words of `app.yaml`, the first code, and 
 **The five apps on one laptop** (`practice/together`) follow from their five files `app.yaml`, by the rules of the clusters. The list in `company-org` says where each one lies. What we find there gets started, so only a repository that is called after the app counts. Looked at: a list of our own, which somebody would have to keep right.
 
 **Practice names.** At night nobody is there to say yes, and no robot may say it. So names with `practice-` are a world of their own.
-- `pave-approval` gives the practice yes by itself, and `approval` ends as neutral.
+- The approval service gives the practice yes by itself, and the check `approval` ends as neutral.
 - Each night today's starter code goes into the practice app that stays, as a change, up to staging.
 - In production it stays in a version that a person approved. The run ships only this one again, with other settings. One setting makes it fail, so we see it go back. It is `tier: low`, so nobody is woken.
 - The run calls it 60 times a minute, as our staff would: it never opens to the outside. With fewer calls no release could keep the hour.
@@ -44,7 +44,7 @@ What a team gets: the types behind the words of `app.yaml`, the first code, and 
 ## Risks / Trade-offs
 
 - [A mistake in a type reaches every app] → Two people read each change. An app gets it only with a newer pipeline and a normal release.
-- [Practice becomes a back door] → `pave-approval` decides what a practice yes is good for, and production checks the permit.
+- [Practice becomes a back door] → The approval service decides what a practice yes is good for, and production checks the permit.
 - [Making a repository breaks, and our run sees it a month later] → The plan is tried every night, and each start by a team counts too.
 - [A lost disk takes the messages of a topic, which nobody copies] → An app writes what must not get lost into its database first.
 

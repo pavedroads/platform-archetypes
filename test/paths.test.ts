@@ -5,7 +5,7 @@ import { chmodSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { checkFile } from '@pavedroads/specs'
+import { checkFile } from '@pavedroads/company-specs'
 import { parse } from 'yaml'
 
 const folder = mkdtempSync(join(tmpdir(), 'archetypes-walk-'))
