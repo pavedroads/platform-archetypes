@@ -24,13 +24,13 @@
     <mxCell id="repo" value="&lt;b style=&quot;font-size:21px;color:#115E4F&quot;&gt;The app's repository&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:15.64px&quot;&gt;app.yaml&lt;/font&gt; says &lt;font face=&quot;Courier New&quot; style=&quot;font-size:15.64px&quot;&gt;type: api&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#E7F4EF;strokeColor=#83B9A9;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#3A6156;fontStyle=0;" vertex="1" parent="1">
      <mxGeometry x="320" y="90" width="230" height="112" as="geometry" />
     </mxCell>
-    <UserObject label="platform-deployments" link="https://github.com/pavedroads/platform-deployments" id="deployments">
+    <UserObject label="platform-deployments" link="https://github.com/pavedroads/platform-deployments" id="platform-deployments">
      <mxCell style="rounded=1;absoluteArcSize=1;arcSize=16;html=1;whiteSpace=wrap;container=1;collapsible=0;recursiveResize=0;fillColor=#FFF5DB;strokeColor=#D9B24A;strokeWidth=2;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingTop=5;spacingRight=10;fontFamily=Courier New;fontSize=20;fontColor=#6B4A00;fontStyle=1;" vertex="1" parent="1">
       <mxGeometry x="612" y="90" width="272" height="112" as="geometry" />
      </mxCell>
     </UserObject>
     <UserObject label="&lt;b style=&quot;font-size:21px;color:#6B4A00&quot;&gt;Cell file&lt;/b&gt;&lt;br&gt;one app, one environment" link="https://github.com/pavedroads/platform-deployments/tree/main/apps" id="cell">
-     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFF5DB;strokeColor=#D9B24A;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#6A5522;fontStyle=0;" vertex="1" parent="deployments">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFF5DB;strokeColor=#D9B24A;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#6A5522;fontStyle=0;" vertex="1" parent="platform-deployments">
       <mxGeometry x="16" y="44" width="240" height="60" as="geometry" />
      </mxCell>
     </UserObject>
@@ -115,7 +115,7 @@
       <mxPoint x="0" y="0" as="offset" />
      </mxGeometry>
     </mxCell>
-    <mxCell id="pave-to-deployments" value="writes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.947653;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pave" target="deployments">
+    <mxCell id="pave-to-platform-deployments" value="writes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.947653;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pave" target="platform-deployments">
      <mxGeometry relative="1" as="geometry" x="-0.192488" y="0">
       <Array as="points">
        <mxPoint x="581" y="146" />

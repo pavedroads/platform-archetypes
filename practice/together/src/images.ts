@@ -28,10 +28,10 @@ export async function makeImages(apps: App[]): Promise<{ partnerPort: (name: str
 
 /** `outward`, the program that plays the partners, with the files that say what may leave us for each of them. Its own rule says at which port a partner answers. */
 async function partners(place: string): Promise<(name: string) => number> {
-  const [clusters, guardrails] = await Promise.all([other('platform-clusters', place, process.env.PLATFORM_CLUSTERS), other('security-guardrails', place, process.env.SECURITY_GUARDRAILS)])
+  const [platformClusters, securityGuardrails] = await Promise.all([other('platform-clusters', place, process.env.PLATFORM_CLUSTERS), other('security-guardrails', place, process.env.SECURITY_GUARDRAILS)])
   const folder = `${place}/partners`, program = `${folder}/build/program`
-  await copy(`${clusters}/outward`, folder)
-  await copy(`${guardrails}/partners`, `${folder}/cards`)
+  await copy(`${platformClusters}/outward`, folder)
+  await copy(`${securityGuardrails}/partners`, `${folder}/cards`)
   await mkdir(program, { recursive: true })
   await must('sh', ['-c', 'cp *.ts package*.json build/program && npm ci --prefix build/program --omit=dev --ignore-scripts --prefer-offline --no-audit --no-fund'], { cwd: folder })
   await appendFile(`${folder}/Dockerfile`, '\nCOPY cards /etc/partners/\n')
