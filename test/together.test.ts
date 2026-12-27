@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writ
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { after, test } from 'node:test'
-import { appOf, appRepository, componentTypes } from '@pavedroads/specs/words'
+import { appOf, appRepository, componentTypes } from '@pavedroads/company-specs/words'
 
 const folder = mkdtempSync(join(tmpdir(), 'archetypes-together-'))
 after(() => rmSync(folder, { recursive: true, force: true }))

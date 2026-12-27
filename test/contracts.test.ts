@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { checkFile } from '@pavedroads/specs'
+import { checkFile } from '@pavedroads/company-specs'
 import { make, type Answers } from '../start/make.js'
 import { answers } from './tools.ts'
 

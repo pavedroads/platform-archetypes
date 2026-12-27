@@ -58,7 +58,7 @@ if (import.meta.main) {
   const types = languages.includes(answers.language) ? readdirSync(join(import.meta.dirname, answers.language, 'types')) : []
   stop(types.length === 0 ? [`There is no starter code in ${answers.language}. We have: ${languages.join(', ')}`] : types.includes(answers.type) ? [] : [`There is no ${answers.type} in ${answers.language}. We have: ${types.join(', ')}`])
   stop(existsSync(folder) && readdirSync(folder).length > 0 ? [`${folder} is not empty, and nothing in it shall be lost. Name a new folder.`] : [])
-  const files = make(answers), { checkFile } = await import('@pavedroads/specs')          // not above: Pave uses make and add without it
+  const files = make(answers), { checkFile } = await import('@pavedroads/company-specs')          // not above: Pave uses make and add without it
   stop((await checkFile('app.yaml', files.get('app.yaml') ?? '')).problems.map(problem => `app.yaml, line ${problem.line}: ${problem.message}`))
   for (const [path, text] of files) {
     mkdirSync(dirname(join(folder, path)), { recursive: true })
