@@ -83,5 +83,5 @@ A task gets its tick when its whole test has passed. Each open one says what is 
 
 - [x] 7.1 Start all five with one command. Play a day, a storm in which each program is switched off once, and what one app asks another one. It passes when the books of all apps and of the partners match, name by name and penny by penny.
   - Seen on 25 December: all 19 tests, with the five apps as they stood on `main`.
-- [x] 7.2 Take each app from the repository that the list in `company-org` names, and from no other one. See that all five apps start with the names of today.
+- [x] 7.2 Take each app from the repository that the list in `company-org` names, and from no other one. See that all five apps start with the names in that list.
   - Seen on 25 December: all 19 tests, with the five apps fetched by the names that stand in the list.

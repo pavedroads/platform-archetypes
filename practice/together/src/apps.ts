@@ -49,7 +49,7 @@ export async function fetchApps(): Promise<string> {
   const list = fetched.length ? parse(await fileOnMain('company-org', 'repositories.yaml')) : {}
   await Promise.all(fetched.map(name => fetchMain(repositoryOf(name, list), `${FETCHED}/${name}`)))
   const unfinished = readApps().filter(({ name, components }) => fetched.includes(name) && Object.keys(components).length === 1).map(({ name }) => name)
-  if (unfinished.length) throw new Error(`On main there is only the starter code of ${unfinished.join(' and ')} so far, with one component. If you have a copy that does more, put it into a folder as <folder>/${unfinished[0]}, and start with: APPS=<folder> npm run up`)
+  if (unfinished.length) throw new Error(`On main there is only the starter code of ${unfinished.join(' and ')} so far, with one component. If you have a copy that does more, put it into a folder of its own, such as <folder>/${repositoryOf(unfinished[0]!, list)}, and start with: APPS=<folder> npm run up`)
   return [fetched.length ? `From main on GitHub: ${fetched.join(', ')}.` : '', copies.size ? `From ${OWN}: ${NAMES.filter(name => copies.has(name)).join(', ')}.` : ''].filter(Boolean).join(' ')
 }
 
