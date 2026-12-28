@@ -54,6 +54,15 @@ test('a cell holds forty pods and not one more', () => {
   assert.deepEqual(newest.type.spec.resources.find((one: any) => one.template.kind === 'ResourceQuota').template.spec, { hard: { pods: '40' } })
 })
 
+test('a connection between two apps that nobody uses closes after half a minute', () => {
+  // By itself the proxy keeps it for an hour. The release program of Pave counts on the 30 seconds (`emptying` in platform-cli/releases/releases.ts), so change both or none.
+  const newest = files.filter(file => file.type.metadata.name === 'paved-inside').at(-1)!
+  const { resources } = newest.type.spec.resources.find((one: any) => one.template.kind === 'CiliumEnvoyConfig').template.spec
+  const [, ...clusters] = resources.split('"type.googleapis.com/envoy.config.cluster.v3.Cluster"')
+  assert.ok(clusters.length)
+  for (const cluster of clusters) assert.match(cluster, /"common_http_protocol_options": \{"idle_timeout": "30s"\}/, newest.name)
+})
+
 test('every default is safe: an identity of its own, no root, no extra powers, small, closed', () => {
   for (const { name, type } of files.filter(file => PROGRAMS.includes(file.type.metadata.name.slice(6)))) {
     const [pod] = pods(type.spec), [main] = pod.containers

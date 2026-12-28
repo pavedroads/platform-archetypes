@@ -60,7 +60,7 @@ public final class Serve {
     private static final String PAGE_RULES = "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
 
     static {
-        // The proxies in front close a quiet connection after an hour. If we did it first, a call could arrive at a closing one and be lost.
+        // The proxies in front close a quiet connection after an hour at the latest. If we did it first, a call could arrive at a closing one and be lost.
         System.setProperty("sun.net.httpserver.idleInterval", "3900");
         System.setProperty("sun.net.httpserver.maxIdleConnections", "1000");
         System.setProperty("sun.net.httpserver.nodelay", "true");
