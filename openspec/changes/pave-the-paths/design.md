@@ -54,4 +54,4 @@ What a team gets: the types behind the words of `app.yaml`, the first code, and 
 - Whether OpenRiti runs a release whose copy of the type is older than the type in the cluster.
 - Keeping the data of a retired app. In OpenRiti the namespace goes with the app.
 - A database that grows. The disks of the demo can't, so there every size gets the same disk, and Pave compares what is in it with a limit for each size.
-- Every time in the promises: they are targets.
+- Whether the paths keep the times that they promise. Nothing walks them by the clock yet, and "Connect a partner" waits for its first answer. What the other two took on 25 December 2026 stands in `company-handbook/docs/paths/index.md`.
