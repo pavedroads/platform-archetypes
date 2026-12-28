@@ -1,4 +1,4 @@
-// What waits in staging goes to every customer, and back again. practice-caller calls the app 60 times a minute meanwhile, or no release could keep the hour.
+// What waits in staging goes to every customer, and back again. Something has to call the app 60 times a minute meanwhile, or no release could keep the hour.
 import type { Walk } from '../walk.ts'
 
 export const walk: Walk = {
