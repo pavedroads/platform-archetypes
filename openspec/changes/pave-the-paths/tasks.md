@@ -27,6 +27,8 @@ A task gets its tick when its whole test has passed. Each open one says what is 
 - [ ] 2.5 Make the handbook's page about the types from these files. Change a default, and see that the page changes.
   - Open: the handbook makes its page from these files. No test changes a default and looks at the page.
 - [x] 2.6 Draw the way of a type, and show it at the top of the README. The check of `platform-workflows` compares it with the folders here. Seen on 26 December, by hand: it found nothing wrong, and with one more folder it named that folder.
+- [ ] 2.7 Close unused connections between two apps after 30 seconds. Play callers in staging, switch the door over while they call, and see that no call is lost and no connection stays. Then see a release in production end without the alarm for blocked calls.
+  - Seen on 28 December in staging: 237 pages of three café owners, none failed while the door changed. 45 seconds after the last one the new door had no connection left, and two old doors still had 12 and 11. Open: the end of a release in production, once a version of Pave uses this type. When all doors change, each one closes its old connections at once, so the alarm can ring one last time if a release ended in the hour before.
 
 ## 3. Resource types
 

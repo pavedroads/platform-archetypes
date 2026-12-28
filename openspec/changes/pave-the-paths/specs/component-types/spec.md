@@ -44,6 +44,16 @@ A `web` that is open to `staff` or to one team SHALL ask for the company sign-in
 - **THEN** Leila signs in and reads that this page is for Settlement
 - **AND** payouts never saw the request
 
+### Requirement: Nothing stays open between two apps
+
+A connection between two apps that nobody uses for 30 seconds SHALL close. Pave SHALL take the old line away only after that, so a version that ends has nobody on the line.
+
+#### Scenario: A release of payments ends
+
+- **WHEN** v1.0.1 of payments has every call, and merchant-app sends none to the old line any more
+- **THEN** half a minute later merchant-app has no connection to it
+- **AND** the old line goes, and no alarm rings
+
 ### Requirement: The clock starts a job in production only
 
 The clock SHALL start a `job` in production and nowhere else, in the time of its place, and never while its last run is still going. Elsewhere Pave runs each new version, as `platform-cli/releases` says. With the schedule `by hand`, only a person starts it.

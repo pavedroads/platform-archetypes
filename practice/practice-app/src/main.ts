@@ -38,7 +38,7 @@ if (component === 'job') {
 } else {
   // On a laptop `pave app run` says 127.0.0.1 here, so nobody else in a café reaches it. In a cluster the wall around the app does that.
   const server = createServer(answer).listen(Number(PORT), LISTEN_ON, () => print('ready', { component }))
-  // The proxies close a quiet connection after an hour. If we did it first, a call could arrive at a closing one and be lost.
+  // The proxies close a quiet connection after an hour at the latest. If we did it first, a call could arrive at a closing one and be lost.
   server.keepAliveTimeout = 65 * 60_000
   process.on('SIGTERM', () => {
     server.close(() => process.exit(0))
