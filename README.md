@@ -18,7 +18,7 @@ A **cell file** says what one app gets in one environment. The cell files lie in
 | `start/` | the first files of an app, in Node 26 and in Java 25: a repository with a component that runs, a test for each scenario, and `src/platform/`, the short code that speaks with the platform | Pave, once, when somebody runs `pave app create`. `pave app add` has a copy of its own |
 | `types/` | what stands behind the words `api`, `web`, `worker`, `job`, `custom`, `database`, `topic` and `files` of an `app.yaml`, one file for each version | the cell maker of Pave |
 | `versions.yaml` | which version of each type an app gets. It follows the shared build that its `ci.yml` names | Pave |
-| `practice/` | three small apps that we practise on: `practice-app` misbehaves when a setting says so, `practice-caller` calls it all day, `practice-partner` plays another company | whoever tries the clusters |
+| `practice/` | the code of three small apps for practice by hand: `practice-app` misbehaves when a setting says so, `practice-caller` calls it all day, `practice-partner` plays another company | whoever tries the clusters |
 | `practice/shoppers/` | plays the customers of three invented cafés, with one payment a second at most: [how to use it](practice/shoppers/) | whoever wants a release to see real calls |
 | `practice/together/` | all five apps of the demo on one laptop, with one command and without a cluster: [try it](practice/together/) | whoever wants to see them, or changes something between two of them |
 
@@ -45,7 +45,7 @@ The `README.md` in the new folder has a first change for you. It takes ten minut
 
 ## How it is released
 
-One version for all of it. A person brought out the first one by hand. Every later one is made by Pave, from `main`, after a yes. Each version of the shared build (`platform-workflows`) that apps use has a line in `versions.yaml`, and that line says which types belong to it. An app moves when its team takes the new line in its `ci.yml`, and not before. The clusters read `types/` and `versions.yaml` from `main`. We never change a published file. A correction gets a new file with the next version number, and a new line in `versions.yaml`. A test compares every file and every line that is there with `main`.
+One version for all of it. Until now a person has brought out every one by hand, from `main`. Pave is meant to do it, after a yes, and has not done it yet. Each version of the shared build (`platform-workflows`) that apps use has a line in `versions.yaml`, and that line says which types belong to it. An app moves when its team takes the new line in its `ci.yml`, and not before. The clusters read `types/` and `versions.yaml` from `main`. We never change a published file. A correction gets a new file with the next version number, and a new line in `versions.yaml`. A test compares every file and every line that is there with `main`.
 
 **Start with the spec.** [Why and what](openspec/changes/pave-the-paths/proposal.md), [how](openspec/changes/pave-the-paths/design.md), [what is done and what is not](openspec/changes/pave-the-paths/tasks.md). It was written first, and it is what we build against.
 
