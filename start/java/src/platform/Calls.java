@@ -8,6 +8,7 @@ import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -60,7 +61,12 @@ public final class Calls {
                 throw new NoAnswer(name + " gave no answer within " + within.toMillis() + " ms.", name, null);
             }
             if (answer.statusCode() >= 500) throw new NoAnswer(name + " says " + answer.statusCode() + ".", name, answer.statusCode());
-            return new Reply(answer.statusCode(), answer.body().length == 0 ? JSON.nullNode() : JSON.readTree(answer.body()));
+            try {
+                return new Reply(answer.statusCode(), answer.body().length == 0 ? JSON.nullNode() : JSON.readTree(answer.body()));
+            } catch (JacksonException error) {
+                // A no in plain words comes from the wall around the other side, such as "Access denied". It was never asked, so asking again later may help.
+                throw new NoAnswer(name + " says " + answer.statusCode() + ", and not as JSON.", name, answer.statusCode() < 300 ? answer.statusCode() : null);
+            }
         });
     }
 }

@@ -81,7 +81,7 @@ export function playStarters(language: Language): void {
     assert.deepEqual([more.component.type, more.component.uses, Object.keys(more.resources)], ['job', ['db'], ['db']])
     for (const text of more.files.values()) assert.doesNotMatch(text, /starter-|\bJob(Test)?\b/)
     // Both stand in one repository and one image, and all their tests pass together.
-    assert.match(await build(write(new Map([...files, ...more.files])), language), language === 'node' ? /^✔ Started twice/m : /Tests run: 11, Failures: 0, Errors: 0/)
+    assert.match(await build(write(new Map([...files, ...more.files])), language), language === 'node' ? /^✔ Started twice/m : /Tests run: 12, Failures: 0, Errors: 0/)
   })
 
   // The first thing a new engineer types. It has to work as it stands there.
