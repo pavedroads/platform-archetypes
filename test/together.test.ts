@@ -52,7 +52,7 @@ test('Nobody has a clone', () => {
 })
 
 test('A line of somebody else says that it was payments', () => {
-  const theirs = 'product-api-evil: {team: merchants, was: payments}\n', there = { ...github(), 'product-api-evil': 'payments' }
+  const theirs = 'product-api-evil: {team: merchants, was: product-api-payments}\n', there = { ...github(), 'product-api-evil': 'payments' }
   const { said, asked, why } = start(there, theirs + listed)
   assert.equal(said, all.said, why)
   assert.ok(asked.every(address => !address.includes('evil')), 'nobody asks for that repository')
@@ -69,7 +69,7 @@ test('a repository is called after its app here as everywhere else', async () =>
   const { repositoryOf } = await import(join(folder, 'src/apps.ts'))
   for (const name of componentTypes.map(type => appRepository(type, 'refunds'))) assert.equal(repositoryOf('refunds', { [name]: 'merchants' }), name)
   const others = [...['foo', 'API', 'product-web', 'practice', ''].map(type => `product-${type}-refunds`), 'refunds', 'Refunds', 'product-refunds', 'my-product-api-refunds', 'product-api-refunds-2', 'product-api-refunds\n', 'team-refunds']
-  for (const name of others) assert.throws(() => repositoryOf('refunds', { [name]: { team: 'merchants', was: 'refunds' } }), /has none for refunds/, name)
+  for (const name of others) assert.throws(() => repositoryOf('refunds', { [name]: { team: 'merchants', was: 'product-api-refunds' } }), /has none for refunds/, name)
 })
 
 test('Yuki has a clone of refunds', () => {
