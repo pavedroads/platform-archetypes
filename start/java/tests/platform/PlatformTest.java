@@ -7,8 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -54,6 +56,31 @@ class PlatformTest {
     @DisplayName("a setting that is missing stops the program and says where to write it")
     void missing() {
         assertTrue(assertThrows(IllegalStateException.class, () -> Settings.setting("NOBODY_WROTE_THIS")).getMessage().contains("NOBODY_WROTE_THIS is missing. Write it in app.yaml"));
+    }
+
+    @Test
+    @DisplayName("a no in plain words comes from the wall around the other app, so asking again later may help")
+    void wall() throws Exception {
+        assertFalse(noAnswer(403, "Access denied").mistake());
+        assertTrue(noAnswer(200, "It works!").mistake(), "something else stands at this address, and waiting does not help");
+    }
+
+    private static NoAnswer noAnswer(int status, String words) throws Exception {
+        var other = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        other.createContext("/", call -> {
+            byte[] text = words.getBytes(StandardCharsets.UTF_8);
+            call.sendResponseHeaders(status, text.length);
+            call.getResponseBody().write(text);
+            call.close();
+        });
+        other.start();
+        System.setProperty("BOOKS_URL", "http://127.0.0.1:" + other.getAddress().getPort());
+        try {
+            return assertThrows(NoAnswer.class, () -> Calls.to("books", "GET /").send());
+        } finally {
+            System.clearProperty("BOOKS_URL");
+            other.stop(0);
+        }
     }
 
     @Test

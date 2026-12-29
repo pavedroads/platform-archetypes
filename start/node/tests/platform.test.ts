@@ -1,9 +1,13 @@
 // What src/platform/ promises to the rest of the app.
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, sign } from 'node:crypto'
+import { once } from 'node:events'
 import { readdirSync, readFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { test } from 'node:test'
 import { callerOf, mayDo, openByMistake, Refused, whoCalls } from '../src/platform/callers.ts'
+import { call, NoAnswer } from '../src/platform/calls.ts'
 import { print } from '../src/platform/lines.ts'
 import { setting } from '../src/platform/settings.ts'
 
@@ -102,4 +106,17 @@ test('a caller does only what stands behind its name in app.yaml', () => {
   assert.throws(() => mayDo('another-app', 'ask', { 'some-app': ['ask'] }), says(403, /another-app may not "ask"/))
   assert.throws(() => mayDo('public', 'ask', {}), (error: Error) => says(403, /came without a pass/)(error) && !error.message.includes('openTo'))
   mayDo('starter-app', 'anything', {})          // another component of this app
+})
+
+test('a no in plain words comes from the wall around the other app, so asking again later may help', async t => {
+  let says = { status: 403, words: 'Access denied' }
+  const other = createServer((_, reply) => reply.writeHead(says.status, { 'content-type': 'text/plain' }).end(says.words)).listen(0, '127.0.0.1')
+  await once(other, 'listening')
+  t.after(() => { other.close(); other.closeAllConnections(); delete process.env.BOOKS_URL })
+  process.env.BOOKS_URL = `http://127.0.0.1:${(other.address() as AddressInfo).port}`
+  await assert.rejects(call('books', 'GET /'), error => error instanceof NoAnswer && !error.mistake && error.message === 'books says 403, and not as JSON.')
+  says = { status: 200, words: 'It works!' }
+  await assert.rejects(call('books', 'GET /'), error => error instanceof NoAnswer && error.mistake, 'something else stands at this address, and waiting does not help')
+  says = { status: 403, words: '{"message":"Not you."}' }
+  assert.deepEqual(await call('books', 'GET /'), { status: 403, body: { message: 'Not you.' } }, 'a no from the app itself is an answer')
 })
